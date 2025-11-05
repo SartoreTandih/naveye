@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveye</title>
+
+    <!-- icon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="img/logoResumida.png">
+  <link rel="shortcut icon" href="img/logoResumida.png" type="image/png">
+
+
+  <!-- Fonte Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-content">
+      <a href="index.html" class="logo" aria-label="Naveye — Início">
+        <img src="img/logoAzul.png" alt="Logotipo Naveye">
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#quem-somos">Sobre nós</a></li>
+          <li><a href="#projeto">Sobre o projeto</a></li>
+          <li><a href="#contato">Nos contate</a></li>
+        </ul>
+      </nav>
+
+      <div class="burger" style="display:none;cursor:pointer;">☰</div>
+    </div>
+  </header>
+
+  <!-- Banner -->
+  <div class="Banner"></div>
+
+  <!-- Hero -->
+  <section class="hero section">
+    <div class="container hero-content">
+      <!-- Espaço para futuro conteúdo -->
+    </div>
+  </section>
+
+  <!-- Sobre o Projeto -->
+  <section id="projeto" class="section">
+    <div class="container">
+      <h2>Sobre o Projeto</h2>
+      <p>O Naveye é uma solução de mobilidade assistiva que combina sensores e visão computacional para auxiliar pessoas com deficiência visual. Nosso objetivo é promover mais autonomia, segurança e confiança no dia a dia.</p>
+    </div>
+  </section>
+
+  <!-- Cards Smart -->
+  <section id="bengala-oculos" class="section alt">
+    <div class="container">
+      <div class="cards">
+        <div class="card">
+          <h3>Smart identifier</h3>
+          <p>Sensores de distância e sinalização tátil ao usuário.</p>
+        </div>
+        <div class="card">
+          <h3>Smart lenses</h3>
+          <p>Identificação e sinalização sonora a qualquer risco iminente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quem Somos -->
+  <section id="quem-somos" class="section">
+    <div class="container">
+      <h2>Quem Somos</h2>
+      <p>Somos uma equipe de iniciação científica da FIAP, apaixonada por inovação e dedicada a criar soluções que impactem positivamente a sociedade.</p>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" class="section alt">
+    <div class="container">
+      <h2>Contato</h2>
+      <p>Tem dúvidas, sugestões ou gostaria de falar com a gente? Preencha o formulário abaixo:</p>
+
+      <form class="contact-form" action="https://formspree.io/f/xrbanaaw" method="POST">
+        <input type="text" name="nome" placeholder="Seu nome" required>
+        <input type="email" name="email" placeholder="Seu email" required>
+        <textarea name="mensagem" rows="5" placeholder="Sua mensagem" required></textarea>
+        <button type="submit" class="btn">Enviar</button>
+      </form>
+      <p class="form-status"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <p>© 2025 Naveye - Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <!-- Botão voltar ao topo -->
+  <button id="backToTop" aria-label="Voltar ao topo">↑</button>
+
+  <!-- Scripts -->
+  <script>
+    // Header scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('header').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Botão voltar ao topo
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Menu burger
+    const burger = document.querySelector('.burger');
+    const nav = document.querySelector('.nav-links');
+    if (burger) {
+      burger.addEventListener('click', () => nav.classList.toggle('nav-active'));
+      function toggleBurger() {
+        if (window.innerWidth <= 768) burger.style.display = 'block';
+        else { burger.style.display = 'none'; nav.classList.remove('nav-active'); }
+      }
+      window.addEventListener('resize', toggleBurger);
+      window.addEventListener('load', toggleBurger);
+    }
+
+    // Scroll reveal
+    const cards = document.querySelectorAll('.card');
+    const sections = document.querySelectorAll('.section');
+    function revealOnScroll() {
+      const triggerBottom = window.innerHeight * 0.85;
+      [...cards, ...sections].forEach(el => {
+        if (el.getBoundingClientRect().top < triggerBottom) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
