@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Naveye</title>
 
+    <!-- icon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="img/logoResumida.png">
+  <link rel="shortcut icon" href="img/logoResumida.png" type="image/png">
+
+
   <!-- Fonte Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -16,15 +21,14 @@
   <header>
     <div class="container header-content">
       <a href="index.html" class="logo" aria-label="Naveye — Início">
-        <img src="img/LogoHead.png" alt="Logotipo Naveye">
+        <img src="img/logoAzul.png" alt="Logotipo Naveye">
       </a>
 
       <nav>
         <ul class="nav-links">
-          <li><a href="#projeto">About the project</a></li>
-          <li><a href="#bengala-oculos">Smart identifier</a></li>
-          <li><a href="#quem-somos">We</a></li>
-          <li><a href="#contato">Contact us</a></li>
+          <li><a href="#quem-somos">Sobre nós</a></li>
+          <li><a href="#projeto">Sobre o projeto</a></li>
+          <li><a href="#contato">Nos contate</a></li>
         </ul>
       </nav>
 
@@ -33,20 +37,13 @@
   </header>
 
   <!-- Banner -->
-  <div class="Banner"></div>
-
-  <!-- Hero -->
-  <section class="hero section">
-    <div class="container hero-content">
-      <!-- Espaço para futuro conteúdo -->
-    </div>
-  </section>
+  <section class="Banner"></section>
 
   <!-- Sobre o Projeto -->
   <section id="projeto" class="section">
     <div class="container">
       <h2>Sobre o Projeto</h2>
-      <p>Buscamos através de um conjunto de objetos inteligentes auxiliar na locomoção de pessoas com deficiência visual, assim dando a elas mais autonomia, segurança e confiança no seu cotidiano.</p>
+      <p>O Naveye é uma solução de mobilidade assistiva que combina sensores e visão computacional para auxiliar pessoas com deficiência visual. Nosso objetivo é promover mais autonomia, segurança e confiança no dia a dia.</p>
     </div>
   </section>
 
@@ -70,15 +67,15 @@
   <section id="quem-somos" class="section">
     <div class="container">
       <h2>Quem Somos</h2>
-      <p>Somos uma equipe de iniciação científica da FIAP, apaixonados por inovação e dedicados a criar soluções que impactem positivamente a sociedade.</p>
+      <p>Somos uma equipe de iniciação científica da FIAP, apaixonada por inovação e dedicada a criar soluções que impactem positivamente a sociedade.</p>
     </div>
   </section>
 
   <!-- Contato -->
   <section id="contato" class="section alt">
     <div class="container">
-      <h2>Contato</h2>
-      <p>Tem dúvidas, sugestões ou gostaria de falar com a gente? Preencha o formulário abaixo:</p>
+      <h2>Nos Contate</h2>
+      <p class="contato-descricao">Tem dúvidas, sugestões ou gostaria de falar com a gente? Preencha o formulário abaixo:</p>
 
       <form class="contact-form" action="https://formspree.io/f/xrbanaaw" method="POST">
         <input type="text" name="nome" placeholder="Seu nome" required>
@@ -110,14 +107,11 @@
     // Botão voltar ao topo
     const backToTop = document.getElementById('backToTop');
     window.addEventListener('scroll', () => {
-      if(window.scrollY > 300) backToTop.style.display = 'block';
-      else backToTop.style.display = 'none';
+      backToTop.style.display = window.scrollY > 300 ? 'block' : 'none';
     });
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Menu hamburger
+    // Menu burger
     const burger = document.querySelector('.burger');
     const nav = document.querySelector('.nav-links');
     if (burger) {
@@ -130,53 +124,17 @@
       window.addEventListener('load', toggleBurger);
     }
 
-    // Scroll reveal: cards e seções
+    // Scroll reveal
     const cards = document.querySelectorAll('.card');
     const sections = document.querySelectorAll('.section');
-
     function revealOnScroll() {
       const triggerBottom = window.innerHeight * 0.85;
-
-      cards.forEach(card => {
-        const cardTop = card.getBoundingClientRect().top;
-        if(cardTop < triggerBottom) card.classList.add('visible');
-      });
-
-      sections.forEach(section => {
-        const sectionTop = section.getBoundingClientRect().top;
-        if(sectionTop < triggerBottom) section.classList.add('visible');
+      [...cards, ...sections].forEach(el => {
+        if (el.getBoundingClientRect().top < triggerBottom) el.classList.add('visible');
       });
     }
-
     window.addEventListener('scroll', revealOnScroll);
     window.addEventListener('load', revealOnScroll);
-
-    // Formspree submit
-    const form = document.querySelector(".contact-form");
-    const statusMsg = document.querySelector(".form-status");
-    if (form) {
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        const data = new FormData(form);
-        fetch(form.action, {
-          method: form.method,
-          body: data,
-          headers: { 'Accept': 'application/json' }
-        }).then(response => {
-          if (response.ok) {
-            statusMsg.textContent = "Mensagem enviada com sucesso!";
-            statusMsg.style.color = "#27305C";
-            form.reset();
-          } else {
-            statusMsg.textContent = "Algo deu errado, tente novamente.";
-            statusMsg.style.color = "red";
-          }
-        }).catch(() => {
-          statusMsg.textContent = "Falha na conexão.";
-          statusMsg.style.color = "red";
-        });
-      });
-    }
   </script>
 </body>
 </html>
