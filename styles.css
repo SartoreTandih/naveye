@@ -110,7 +110,9 @@ header.scrolled {
   font-size: 2rem;
   background: linear-gradient(90deg, #1B4B91, #0056B3);
   -webkit-background-clip: text;
-  color: transparent;
+  background-clip: text; /* fallback/standard (limited support) */
+  -webkit-text-fill-color: transparent; /* required on WebKit to make gradient visible */
+  color: transparent; /* fallback for other browsers */
   margin-bottom: 1.5rem;
 }
 .section p {
